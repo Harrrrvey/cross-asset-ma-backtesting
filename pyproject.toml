@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cross-asset-ma-backtesting"
+version = "1.0.0"
+description = "Walk-forward tests of moving-average crossovers and a logistic trend model across five markets"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.2,<3",
+    "scikit-learn>=1.5,<2",
+    "matplotlib>=3.8,<4",
+]
+
+[project.optional-dependencies]
+market = ["yfinance>=0.2.54,<2"]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+
+[tool.setuptools]
+packages = ["ma_study"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 96
